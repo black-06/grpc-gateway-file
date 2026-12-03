@@ -44,10 +44,7 @@ func (reader *uploadServerReader) Read(dst []byte) (int, error) {
 		}
 		src = body.Data
 	}
-	rn := len(src)
-	if len(src) > len(dst) {
-		rn = len(dst)
-	}
+	rn := min(len(src), len(dst))
 
 	if reader.sizeLimit > 0 {
 		if reader.sizeCurrent+int64(rn) > reader.sizeLimit {
@@ -75,10 +72,7 @@ type downloadServerWriter struct {
 func (writer *downloadServerWriter) Write(data []byte) (int, error) {
 	n := 0
 	for len(data) > 0 {
-		wn := len(data)
-		if wn >= writer.size {
-			wn = writer.size
-		}
+		wn := min(len(data), writer.size)
 		err := writer.server.Send(&httpbody.HttpBody{
 			ContentType: writer.contentType,
 			Data:        data[:wn],
