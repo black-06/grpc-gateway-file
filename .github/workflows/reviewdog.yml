@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: golangci-lint
-        uses: reviewdog/action-golangci-lint@v2.7.0
+        uses: reviewdog/action-golangci-lint@v2.10.2
