@@ -10,35 +10,33 @@ option go_package = "github.com/black-06/grpc-gateway-file/examples/proto";
 
 service Service {
   // download file
-  rpc DownloadFile (DownloadFileRequest) returns (stream google.api.HttpBody) {
-    option (google.api.http) = {
-      get: "/api/file/download"
-    };
-  };
+  rpc DownloadFile(DownloadFileRequest) returns (stream google.api.HttpBody) {
+    option (google.api.http) = {get: "/api/file/download"};
+  }
 
   // upload file
-  rpc UploadFile (stream google.api.HttpBody) returns (google.protobuf.Empty) {
+  rpc UploadFile(stream google.api.HttpBody) returns (google.protobuf.Empty) {
     option (google.api.http) = {
       post: "/api/file/upload"
       body: "*"
     };
-  };
- 
+  }
+
   // upload multiple files
-  rpc UploadMultipleFiles (stream google.api.HttpBody) returns (google.protobuf.Empty) {
+  rpc UploadMultipleFiles(stream google.api.HttpBody) returns (google.protobuf.Empty) {
     option (google.api.http) = {
       post: "/api/file/batch_upload"
       body: "*"
     };
-  };
+  }
 
   // upload with stream to another service
-  rpc UploadToAnotherService (stream google.api.HttpBody) returns (google.protobuf.Empty) {
+  rpc UploadToAnotherService(stream google.api.HttpBody) returns (google.protobuf.Empty) {
     option (google.api.http) = {
       post: "/api/file/upload_to_another_service"
       body: "*"
     };
-  };
+  }
 }
 
 message DownloadFileRequest {}

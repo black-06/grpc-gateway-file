@@ -25,7 +25,8 @@ func main() {
 		log.Fatalf("listen %s failed, err: %v", grpcAddr, err)
 	}
 	go func() {
-		log.Fatalf(grpcServer.Serve(listener).Error())
+		err := grpcServer.Serve(listener)
+		log.Fatalf("grpc serve failed, err: %v", err)
 	}()
 
 	// grpc gateway server
@@ -42,5 +43,6 @@ func main() {
 	if err != nil {
 		log.Fatalf("register gateway failed, err: %v", err)
 	}
-	log.Fatalf(http.ListenAndServe(gatewayAddr, mux).Error())
+	err = http.ListenAndServe(gatewayAddr, mux)
+	log.Fatalf("http serve failed, err: %v", err)
 }

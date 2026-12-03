@@ -36,7 +36,7 @@ func (*Service) UploadFile(server proto.Service_UploadFileServer) error {
 			return status.Errorf(codes.InvalidArgument, "size limit exceeded")
 		}
 
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	// Clean up all temporary form data files after processing completes.
 	defer formData.RemoveAll()
@@ -47,7 +47,7 @@ func (*Service) UploadFile(server proto.Service_UploadFileServer) error {
 	}
 
 	if err = calcFileHash(fileHeader); err != nil {
-		return status.Errorf(codes.InvalidArgument, err.Error())
+		return status.Error(codes.InvalidArgument, err.Error())
 	}
 
 	// Of course, it can also be saved.
@@ -64,7 +64,7 @@ func (*Service) UploadMultipleFiles(server proto.Service_UploadMultipleFilesServ
 			return status.Errorf(codes.InvalidArgument, "size limit exceeded")
 		}
 
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	// Clean up all temporary form data files after processing completes.
 	defer formData.RemoveAll()
@@ -75,7 +75,7 @@ func (*Service) UploadMultipleFiles(server proto.Service_UploadMultipleFilesServ
 		return status.Errorf(codes.InvalidArgument, "missing file for key key1")
 	}
 	if err = calcFileHash(firstFileHeader); err != nil {
-		return status.Errorf(codes.InvalidArgument, err.Error())
+		return status.Error(codes.InvalidArgument, err.Error())
 	}
 
 	// multiple files with the same key
@@ -85,7 +85,7 @@ func (*Service) UploadMultipleFiles(server proto.Service_UploadMultipleFilesServ
 	}
 	for _, secondHeader := range secondFileHeaders {
 		if err = calcFileHash(secondHeader); err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 	}
 
@@ -122,8 +122,8 @@ func (*Service) UploadToAnotherService(server proto.Service_UploadToAnotherServi
 
 	if err := gatewayfile.ProcessMultipartUpload(server, func(part *multipart.Part) error {
 		_, err := s3client.PutObject(server.Context(), &PutObjectInput{
-			Bucket: stringPtr("bucket-name"),
-			Key:    stringPtr(part.FileName()),
+			Bucket: new("bucket-name"),
+			Key:    new(part.FileName()),
 			Body:   part, // part implements io.Reader interface
 		})
 
@@ -133,7 +133,7 @@ func (*Service) UploadToAnotherService(server proto.Service_UploadToAnotherServi
 			return status.Errorf(codes.InvalidArgument, "size limit exceeded")
 		}
 
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 
 	return server.SendAndClose(&emptypb.Empty{})
@@ -159,7 +159,3 @@ type PutObjectInput struct {
 }
 
 type PutObjectOutput struct{}
-
-func stringPtr(s string) *string {
-	return &s
-}

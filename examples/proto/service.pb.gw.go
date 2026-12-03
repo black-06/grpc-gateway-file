@@ -41,6 +41,9 @@ func request_Service_DownloadFile_0(ctx context.Context, marshaler runtime.Marsh
 		protoReq DownloadFileRequest
 		metadata runtime.ServerMetadata
 	)
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
 	stream, err := client.DownloadFile(ctx, &protoReq)
 	if err != nil {
 		return nil, metadata, err
